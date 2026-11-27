@@ -322,18 +322,6 @@ footer .bottom{margin-top:28px; padding-top:18px; border-top:1px solid #4a4a4a; 
 }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .btn{transition:none} }
 
-.brief{border:0; margin:6px 0 0; padding:16px; background:var(--g100); border-radius:var(--r-card)}
-.brief legend{font-weight:600; padding:0; margin-bottom:4px}
-.brief .bnote{margin:0 0 10px; font-size:13px; color:var(--g700)}
-.bq{margin:10px 0 0}
-.bq .bq-l{display:block; font-size:13px; color:var(--g700); margin-bottom:6px}
-.chips{display:flex; flex-wrap:wrap; gap:6px}
-.chips label{position:relative; cursor:pointer}
-.chips input{position:absolute; opacity:0; pointer-events:none}
-.chips span{display:inline-block; padding:7px 12px; border:1px solid var(--g300, #d0d0d0); border-radius:999px; background:#fff; font-size:14px; line-height:1.2}
-.chips input:checked + span{background:var(--ink, #1b1b1b); color:#fff; border-color:var(--ink, #1b1b1b)}
-.chips input:focus-visible + span{outline:2px solid var(--ink, #1b1b1b); outline-offset:2px}
-
 .crumbs{font-size:13px; color:var(--g700); margin:8px 0 16px}
 .crumbs a{color:inherit}
 .prod{display:grid; grid-template-columns:1.15fr 1fr; gap:32px; align-items:start}
@@ -354,7 +342,27 @@ footer .bottom{margin-top:28px; padding-top:18px; border-top:1px solid #4a4a4a; 
 .ex{margin:0 0 16px; padding-left:18px}
 .others{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
 @media (max-width:900px){.prod{grid-template-columns:1fr}}
-.tldr{margin:12px 0 16px;padding:12px 16px;border:1px solid var(--g200,#e6e6e6);background:var(--g100,#f5f5f5);border-radius:12px;font-size:15px;line-height:1.5}.tldr b{font-weight:600}.tldr small{display:block;margin-top:4px;color:var(--g700,#555);font-size:12px}</style>
+.tldr{margin:12px 0 16px;padding:12px 16px;border:1px solid var(--g200,#e6e6e6);background:var(--g100,#f5f5f5);border-radius:12px;font-size:15px;line-height:1.5}.tldr b{font-weight:600}.tldr small{display:block;margin-top:4px;color:var(--g700,#555);font-size:12px}
+.pf-sec{margin:4px 0 2px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent, #c0392b)}
+.pf-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.pf-grid2{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+@media (max-width:700px){.pf-grid,.pf-grid2{grid-template-columns:1fr}}
+.pf-checks{display:grid; grid-template-columns:repeat(2,1fr); gap:6px 16px; margin-top:6px}
+@media (max-width:560px){.pf-checks{grid-template-columns:1fr}}
+.pf-checks label{display:flex !important; justify-content:flex-start; gap:10px; align-items:flex-start; font-size:15px; font-weight:400; text-align:left; cursor:pointer; margin:0}
+.pf-checks input{width:18px !important; height:18px !important; min-height:0 !important; flex:0 0 18px; padding:0 !important; margin:2px 0 0 !important; border-radius:4px; accent-color:var(--ink, #1b1b1b)}
+.pf-checks span{flex:1}
+.pf-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+.pf-chips label{position:relative; cursor:pointer}
+.pf-chips input{position:absolute; opacity:0; pointer-events:none}
+.pf-chips span{display:inline-block; padding:7px 14px; border:1px solid var(--g300, #d0d0d0); border-radius:999px; background:#fff; font-size:14px}
+.pf-chips input:checked + span{background:var(--ink, #1b1b1b); color:#fff; border-color:var(--ink, #1b1b1b)}
+.pf-chips input:focus-visible + span{outline:2px solid var(--ink, #1b1b1b); outline-offset:2px}
+.pf-files{display:flex; align-items:center; gap:10px; padding:12px 14px; border:1px dashed var(--g300, #cfcfcf); border-radius:12px; cursor:pointer; font-size:14px; color:var(--g700, #555)}
+.pf-files input{display:none}
+.field .req{color:var(--accent, #c0392b)}
+.field.invalid .pf-checks, .field.invalid .pf-chips{outline:1px solid #d33; outline-offset:4px; border-radius:8px}
+</style>
 <style id="vp-css">
 .vp{background:var(--g100,#F0F3F4); border-radius:var(--r-card,24px); padding:clamp(16px,2.6vw,32px); display:grid; gap:18px}
 section.grey .vp{background:var(--white,#fff)}
@@ -424,7 +432,6 @@ section.grey .vp-row{background:var(--g100,#F0F3F4)}
  <a href="../#catalog">Каталог</a><a href="../#solutions">Применение</a>
  <a href="../#partners">Дизайнерам и подрядчикам</a>
  <a href="../#about">Исполнение</a>
- <a href="#price">Цены</a>
  <a href="../#service">Сервис</a>
  <a href="../#process">Как работаем</a>
  <a href="../#faq">Вопросы</a>
@@ -449,7 +456,7 @@ section.grey .vp-row{background:var(--g100,#F0F3F4)}
    <p class="pfrom">от 45 000 ₽/шт</p>
    <p class="pnote">Диапазон 45 000–45 000 ₽/шт, с НДС. Точную цену фиксируем в КП после выбора материала и размеров.</p>
    
-   <div class="cta-row"><a class="btn btn-primary" href="#lead" data-type="object" data-product="Задники" data-goal="w1_cta_hero">Заказать</a><a class="btn btn-light" href="#price" data-goal="w1_cta_price">Рассчитать стоимость</a></div>
+   <div class="cta-row"><a class="btn btn-primary" href="#lead" data-type="object" data-product="Задники" data-goal="w1_cta_hero">Заказать</a><a class="btn btn-light" href="#lead" data-goal="w1_cta_price">Получить расчёт</a></div>
   </div>
  </div>
  <p class="note" style="margin-top:12px">Изображения — визуализации, не фотографии выполненных объектов.</p>
@@ -467,13 +474,6 @@ section.grey .vp-row{background:var(--g100,#F0F3F4)}
 
 
 <!-- 6'. Как считаем стоимость (калькулятора и прайса нет) -->
-<section class="block" id="price">
- <div class="head-row">
- <div><h2>Цены и расчёт</h2>
- <p class="lede">Отметьте позиции и объём — увидите ориентир. Точную стоимость фиксируем в КП.</p></div>
- </div>
- <div id="vpcalc" class="vp" style="margin-top:24px"></div>
-</section>
 
 <!-- 7. Сервис -->
 <section class="block" id="service">
@@ -518,36 +518,15 @@ section.grey .vp-row{background:var(--g100,#F0F3F4)}
  </div>
 
  <form id="leadForm" data-type="object" novalidate>
- <fieldset>
- <legend>Кто вы</legend>
- <div class="types">
- <label><input type="radio" name="type" value="object" checked><span>Театр / ДК / учреждение</span></label>
- <label><input type="radio" name="type" value="designer"><span>Дизайнер / архитектор</span></label>
- <label><input type="radio" name="type" value="contractor"><span>Подрядчик / комплектатор</span></label>
- <label class="retail"><input type="radio" name="type" value="retail"><span>Частное лицо</span></label>
- </div>
- </fieldset>
- <p class="tnote retail-note">Частным заказчикам работаем в виде исключения, на условиях компании — условия сообщим по заявке.</p>
-
- <div class="row">
- <div class="field"><label for="f-name">Имя</label><input id="f-name" name="name" type="text" autocomplete="name" class="ym-disable-keys" required></div>
- <div class="field"><label for="f-email">E-mail — пришлём КП</label><input id="f-email" name="email" type="email" autocomplete="email" class="ym-disable-keys" required placeholder="name@company.ru"></div>
- </div>
- <div class="row">
- <div class="field"><label for="f-phone">Телефон (по желанию)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" class="ym-disable-keys" placeholder="+7"></div>
- <div class="field"><label for="f-channel">Как удобнее связаться</label><select id="f-channel" name="channel"><option>Почта</option><option>Звонок</option><option>WhatsApp</option><option>Telegram</option><option>Max</option></select></div>
- </div>
- <input type="hidden" id="f-contact" name="contact">
- <div class="field"><label for="f-product">Изделие</label><select id="f-product" name="product"><option value="">— выберите или опишите в комментарии</option><option>Антрактно-раздвижной занавес</option><option>Кулисы</option><option>Падуги</option><option>Арлекин</option><option selected>Задники</option><option>Оформление портала</option></select></div>
- <div class="field"><label for="f-qty">Размеры и количество</label><input id="f-qty" name="qty" type="text" placeholder="например, 2 шт., 180×90 см"></div>
- <fieldset class="brief"><legend>3 вопроса в один клик — чтобы сразу прислать КП</legend><p class="bnote">По желанию. Чем точнее ответы, тем быстрее и точнее расчёт.</p>
- <div class="bq"><span class="bq-l" id="bq-fin">Финансирование</span><div class="chips" role="radiogroup" aria-labelledby="bq-fin"><label><input type="radio" name="bq-fin" value="Бюджет, 44-ФЗ" data-q="Финансирование"><span>Бюджет, 44-ФЗ</span></label><label><input type="radio" name="bq-fin" value="223-ФЗ" data-q="Финансирование"><span>223-ФЗ</span></label><label><input type="radio" name="bq-fin" value="Внебюджет / коммерческий" data-q="Финансирование"><span>Внебюджет / коммерческий</span></label><label><input type="radio" name="bq-fin" value="Пока не знаю" data-q="Финансирование"><span>Пока не знаю</span></label></div></div>
- <div class="bq"><span class="bq-l" id="bq-stage">Что сейчас нужно</span><div class="chips" role="radiogroup" aria-labelledby="bq-stage"><label><input type="radio" name="bq-stage" value="КП для обоснования цены" data-q="Что сейчас нужно"><span>КП для обоснования цены</span></label><label><input type="radio" name="bq-stage" value="Закупка уже объявлена" data-q="Что сейчас нужно"><span>Закупка уже объявлена</span></label><label><input type="radio" name="bq-stage" value="Выбираем подрядчика" data-q="Что сейчас нужно"><span>Выбираем подрядчика</span></label><label><input type="radio" name="bq-stage" value="Нужен проект и смета" data-q="Что сейчас нужно"><span>Нужен проект и смета</span></label></div></div>
- <div class="bq"><span class="bq-l" id="bq-when">Когда нужна сцена</span><div class="chips" role="radiogroup" aria-labelledby="bq-when"><label><input type="radio" name="bq-when" value="До 1 месяца" data-q="Когда нужна сцена"><span>До 1 месяца</span></label><label><input type="radio" name="bq-when" value="1–3 месяца" data-q="Когда нужна сцена"><span>1–3 месяца</span></label><label><input type="radio" name="bq-when" value="В этом году" data-q="Когда нужна сцена"><span>В этом году</span></label><label><input type="radio" name="bq-when" value="В следующем году" data-q="Когда нужна сцена"><span>В следующем году</span></label></div></div>
- </fieldset>
- <div class="field"><label for="f-msg">Комментарий (необязательно)</label><textarea id="f-msg" name="message" rows="3" maxlength="1000" class="ym-disable-keys" placeholder="город объекта, ссылка на проект, чертёж или фото"></textarea></div>
- <div hidden><input type="checkbox" id="f-com"><input type="checkbox" id="f-pack"><input type="checkbox" id="f-samples"><div id="addrField" hidden><input id="f-addr"></div></div>
-
+ <div hidden><input type="radio" name="type" value="object" checked><input type="radio" name="type" value="designer"><input type="radio" name="type" value="contractor"><input type="radio" name="type" value="retail"><input type="checkbox" id="f-com"><input type="checkbox" id="f-pack"><input type="checkbox" id="f-samples"><div id="addrField" hidden><input id="f-addr"></div><input id="f-contact" name="contact"><input id="f-product" name="product"><input id="f-qty" name="qty"></div>
+ <p class="pf-sec">О проекте</p>
+ <div class="pf-grid"><div class="field"><label for="pf-objtype">Тип помещения <span class="req">*</span></label><select id="pf-objtype" data-label="Тип помещения" data-req="1"><option value="">Выберите…</option><option>Театр</option><option>Концертный зал</option><option>Дом культуры</option><option>Конференц-зал</option><option>Школа / учебное заведение</option><option>Банкетный зал</option><option>Другое</option></select></div><div class="field"><label for="pf-w">Ширина портала, м <span class="req">*</span></label><input id="pf-w" type="number" inputmode="decimal" step="0.1" min="0" data-label="Ширина портала, м" data-req="1" placeholder="например, 12"></div><div class="field"><label for="pf-h">Высота портала, м <span class="req">*</span></label><input id="pf-h" type="number" inputmode="decimal" step="0.1" min="0" data-label="Высота портала, м" data-req="1" placeholder="например, 8"></div></div>
+ <div class="field" id="pf-items-f"><label>Что нужно изготовить <span style="font-weight:400;color:var(--g700,#666)">(можно несколько)</span> <span class="req">*</span></label><div class="pf-checks"><label><input type="checkbox" name="pf-item" value="АРЗ (антрактно-раздвижной занавес)"><span>АРЗ (антрактно-раздвижной занавес)</span></label><label><input type="checkbox" name="pf-item" value="Задник"><span>Задник</span></label><label><input type="checkbox" name="pf-item" value="Кулисы"><span>Кулисы</span></label><label><input type="checkbox" name="pf-item" value="Падуги"><span>Падуги</span></label><label><input type="checkbox" name="pf-item" value="Портал"><span>Портал</span></label><label><input type="checkbox" name="pf-item" value="Арлекин"><span>Арлекин</span></label><label><input type="checkbox" name="pf-item" value="Полный комплект"><span>Полный комплект</span></label><label><input type="checkbox" name="pf-item" value="Другое"><span>Другое</span></label></div></div>
+ <div class="field" id="pf-chips-f"><label>Ткань <span class="req">*</span></label><div class="pf-chips" role="radiogroup"><label><input type="radio" name="pf-chip" value="Габардин" data-req="1"><span>Габардин</span></label><label><input type="radio" name="pf-chip" value="Бархат" data-req="1"><span>Бархат</span></label><label><input type="radio" name="pf-chip" value="Блэкаут" data-req="1"><span>Блэкаут</span></label><label><input type="radio" name="pf-chip" value="Нужна консультация" data-req="1"><span>Нужна консультация</span></label></div></div>
+ <p class="pf-sec">Контакты</p>
+ <div class="pf-grid2"><div class="field"><label for="f-name">Ваше имя <span class="req">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" class="ym-disable-keys" required placeholder="Иван Петров"></div><div class="field"><label for="f-company">Организация</label><input id="f-company" name="company" type="text" autocomplete="organization" class="ym-disable-keys" placeholder="Название театра / ДК"></div><div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" class="ym-disable-keys" required placeholder="email@example.com"></div><div class="field"><label for="f-phone">Телефон <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" class="ym-disable-keys" required placeholder="+7 (999) 123-45-67"></div></div>
+ <div class="field"><label for="f-msg">Комментарий</label><textarea id="f-msg" name="message" rows="3" maxlength="1000" class="ym-disable-keys" placeholder="Дополнительная информация о проекте"></textarea></div>
+ <label class="pf-files" for="pf-files">📎 <span id="pf-files-t">Прикрепить чертежи, фото, ТЗ — PDF, DOC, JPG, PNG, до 10 МБ</span><input type="file" id="pf-files" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.dwg,.dxf"></label>
  <div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
  <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content">
  <input type="hidden" name="lead_source" value="landing-odezhda-sceny-zadnik"><input type="hidden" name="page_url"><input type="hidden" name="request_type" value="object"><input type="hidden" name="lead_flags">
@@ -587,7 +566,7 @@ section.grey .vp-row{background:var(--g100,#F0F3F4)}
 </div>
 
 <div class="sticky-cta">
- <a class="btn btn-light" href="#price" data-goal="w1_cta_price">Рассчитать</a>
+ <a class="btn btn-light" href="#lead" data-goal="w1_cta_price">Расчёт</a>
  <a class="btn btn-primary" href="#lead" data-goal="w1_cta_sticky_kp" data-type="object">Заказать</a>
 </div>
 
@@ -667,15 +646,12 @@ section.grey .vp-row{background:var(--g100,#F0F3F4)}
     if (/сертификат|протокол|документ/i.test(val('f-msg'))) f.push('doc_needed');
     if (t !== 'retail' && $('f-pack').checked) f.push('pack');
     if (samples.checked) f.push('samples');
-    f.push('brief' + form.querySelectorAll('.brief input:checked').length + 'of3');
-    if (!val('f-phone')) f.push('no_phone');
     return f;
   }
 
   function body(t, fl){
     var L = ['Новая заявка с сайта ' + location.href.split(/[?#]/)[0] + ' Дата: ' + new Date().toLocaleString('ru-RU'), 'Тип обращения: ' + TYPES[t], 'Имя: ' + val('f-name'), 'Контакт: ' + val('f-contact')];
     if (val('f-product')) L.push('Изделие: ' + val('f-product'));
-    form.querySelectorAll('.brief input:checked').forEach(function(r){ L.push(r.getAttribute('data-q') + ': ' + r.value); });
     if (val('f-company')) L.push('Компания: ' + val('f-company'));
     if (t === 'object'){
       L.push('Тип объекта: ' + val('f-objtype'));
@@ -693,6 +669,7 @@ section.grey .vp-row{background:var(--g100,#F0F3F4)}
       if (val('f-studio')) L.push('Студия / проект: ' + val('f-studio'));
       if (val('f-qty')) L.push('Изделия, размеры и количество: ' + val('f-qty'));
     }
+    if (window.pfLines) L = L.concat(window.pfLines());
     if (val('f-msg')) L.push('Комментарий: ' + val('f-msg'));
     var u = [];
     ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){ u.push(k + '=' + (hidden(k) || '-')); });
@@ -712,12 +689,8 @@ section.grey .vp-row{background:var(--g100,#F0F3F4)}
     e.preventDefault();
     if (form.querySelector('input[name=_gotcha]').value) return;
     if (!consent.checked){ show(false, 'Поставьте галочку согласия на обработку персональных данных.'); return; }
-    var em = val('f-email'), ph = val('f-phone'), chn = val('f-channel');
-    $('f-contact').value = [em, ph ? 'тел. ' + ph : '', chn ? 'связь: ' + chn : ''].filter(Boolean).join('; ');
     var name = val('f-name'), contact = val('f-contact');
-    if (name && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ mark(['f-email']); show(false, 'Укажите e-mail — на него пришлём коммерческое предложение.'); $('f-email').focus(); return; }
-    if ((chn === 'Звонок' || chn === 'WhatsApp') && !ph){ mark(['f-phone']); show(false, 'Укажите телефон для звонка или WhatsApp — или выберите «Почта».'); $('f-phone').focus(); return; }
-    if (!name || !contact){ mark([!name ? 'f-name' : 'f-email']); show(false, 'Укажите имя и e-mail — без них мы не сможем прислать КП.'); (name ? $('f-email') : $('f-name')).focus(); return; }
+    if (!name || !contact){ mark([!name ? 'f-name' : 'f-contact']); show(false, 'Укажите имя и контакт — без них мы не сможем ответить.'); (name ? $('f-contact') : $('f-name')).focus(); return; }
     var t = curType();
     if (t === 'object'){
       var miss = [].filter(function(id){ return !val(id); });
@@ -737,146 +710,6 @@ section.grey .vp-row{background:var(--g100,#F0F3F4)}
   $('tgBtn').addEventListener('click', function(){
     goal('w1_messenger_click', {type:curType(), via:'form', app:'telegram'});
   });
-})();
-</script>
-<script id="vp-js">window.VP_PRICE={"clients":[{"id":"object","name":"Объект / компания"},{"id":"contractor","name":"Подрядчик"},{"id":"designer","name":"Дизайнер"},{"id":"private","name":"Частное лицо"}],"urgency":[{"id":"standard","name":"Стандартный"},{"id":"fast","name":"Ускоренный (−30 % к сроку)"},{"id":"urgent","name":"Срочный (−50 % к сроку)"}],"dClient":{"object":0.0,"contractor":0.0,"designer":0.0714,"private":0.1071},"dUrg":{"standard":0.0,"fast":0.0714,"urgent":0.1429},"ladders":{"*":[{"from":0,"d":0.0714},{"from":20,"d":0.0357},{"from":100,"d":0.0}],"м²":[{"from":0,"d":0.0714},{"from":20,"d":0.0357},{"from":100,"d":0.0}],"п.м":[{"from":0,"d":0.0714},{"from":30,"d":0.0357},{"from":150,"d":0.0}],"шт":[{"from":0,"d":0.0714},{"from":10,"d":0.0357},{"from":50,"d":0.0}],"номер":[{"from":0,"d":0.0714},{"from":10,"d":0.0357},{"from":40,"d":0.0}]},"capF":1.3214,"items":[{"id":"od-zadnik","name":"Задники","unit":"шт","ladder":"шт","note":"","p0":[45000,45000],"opts":[]}],"services":[],"budgets":["до 300 тыс. ₽","300 тыс. – 1 млн ₽","1–3 млн ₽","3–10 млн ₽","более 10 млн ₽","пока не знаю"],"whatHint":"Например: АРЗ 12×7 м, бархат бордо, 4 пары кулис","disclaimer":"Цены — предварительный ориентир с НДС: зависят от размеров, материала, объёма и срока. Не являются публичной офертой (ст. 437 ГК РФ). Точную стоимость фиксируем в КП."};
-/* Динамический прайс-лист и предварительный расчёт (волна 1, 13.10.2026).
-   Данные — window.VP_PRICE (собирается tools/build_pricelists.py из work/pricing/pricing-model.json).
-   Цены — ориентир «от–до», не оферта. Итог уходит в письмо заявки через window.vpCalcText(). */
-(function(){
-  var D = window.VP_PRICE; if (!D) return;
-  var root = document.getElementById('vpcalc'); if (!root) return;
-  var YM = 112846969, used = false;
-  function goal(n){ try{ if (window.ym && window.__ymLoaded) ym(YM, 'reachGoal', n); }catch(e){} }
-  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  function r100(n){ return Math.round(n/100)*100; }
-  function rng(a, b){ return a === b ? rub(a) : rub(a) + ' – ' + rub(b); }
-  function rub(n){ return Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ') + ' ₽'; }
-  function num(v){ var x = parseFloat(String(v).replace(',','.')); return isFinite(x) && x > 0 ? x : 0; }
-  var S = { client:'object', urg:'standard', items:{}, svc:{} };
-
-  // ---------- разметка ----------
-  var h = [];
-  h.push('<div class="vp-ctl"><div class="vp-grp"><span class="vp-lbl">Кто вы</span><div class="vp-seg" role="radiogroup" aria-label="Тип клиента">');
-  D.clients.forEach(function(c, i){ h.push('<label><input type="radio" name="vp-client" value="'+c.id+'"'+(i===0?' checked':'')+'>'+esc(c.name)+'</label>'); });
-  h.push('</div></div><div class="vp-grp"><span class="vp-lbl">Срок</span><div class="vp-seg" role="radiogroup" aria-label="Срок">');
-  D.urgency.forEach(function(c, i){ h.push('<label><input type="radio" name="vp-urg" value="'+c.id+'"'+(i===0?' checked':'')+'>'+esc(c.name)+'</label>'); });
-  h.push('</div></div></div>');
-  h.push('<div class="vp-list">');
-  D.items.forEach(function(it){
-    h.push('<div class="vp-row" data-id="'+it.id+'"><label class="vp-on"><input type="checkbox" data-k="on"><span><b>'+esc(it.name)+'</b><small>'+esc(it.note||'')+'</small></span></label>');
-    h.push('<div class="vp-qty">');
-    if (it.dims){
-      h.push('<label>Ширина, см<input type="number" inputmode="numeric" min="30" max="1000" data-k="w" value="'+it.dims[0]+'"></label><label>Высота, см<input type="number" inputmode="numeric" min="20" max="400" data-k="h" value="'+it.dims[1]+'"></label><label>Штук<input type="number" inputmode="numeric" min="1" max="9999" data-k="n" value="'+it.dims[2]+'"></label>');
-    } else {
-      h.push('<label>Количество, '+esc(it.unit)+'<input type="number" inputmode="decimal" min="0" step="any" data-k="q" value="'+(it.q||'')+'"></label>');
-    }
-    h.push('</div>');
-    if (it.opts && it.opts.length){
-      h.push('<div class="vp-opts">');
-      it.opts.forEach(function(o){ h.push('<label><input type="checkbox" data-o="'+o.id+'">'+esc(o.name)+'</label>'); });
-      h.push('</div>');
-    }
-    h.push('<div class="vp-price"><span data-k="unit">—</span><b data-k="sum">—</b></div></div>');
-  });
-  h.push('</div>');
-  if (D.services.length){
-    h.push('<div class="vp-svc"><span class="vp-lbl">Услуги по тарифам компании</span>');
-    D.services.forEach(function(s){ h.push('<label><input type="checkbox" data-s="'+s.id+'">'+esc(s.name)+' — '+(s.price ? 'от '+rub(s.price)+(s.unit?' / '+esc(s.unit):'') : 'бесплатно')+'</label>'); });
-    h.push('</div>');
-  }
-  h.push('<div class="vp-total" aria-live="polite"><span>Ориентир по выбранным позициям</span><b id="vp-total">выберите позиции</b><small id="vp-total-n"></small></div>');
-  h.push('<div class="vp-exp"><span class="vp-lbl">Ваши ожидания — заполните, если знаете</span><div class="vp-exp-g">');
-  h.push('<label>Бюджет проекта<select id="vp-budget"><option value="">— не указан —</option>');
-  D.budgets.forEach(function(b){ h.push('<option>'+esc(b)+'</option>'); });
-  h.push('</select></label><label>Когда нужно (месяц сдачи/открытия)<input type="month" id="vp-when"></label>');
-  h.push('<label class="vp-wide">Что нужно и что важно<textarea id="vp-what" maxlength="500" rows="2" placeholder="'+esc(D.whatHint)+'"></textarea></label></div></div>');
-  h.push('<p class="vp-note">'+esc(D.disclaimer)+'</p>');
-  h.push('<a class="btn btn-primary" href="#lead" id="vp-go">Добавить расчёт в заявку</a>');
-  root.innerHTML = h.join('');
-
-  // ---------- расчёт ----------
-  function ladder(unit, q){ var L = D.ladders[unit] || D.ladders['*'], d = 0; L.forEach(function(s){ if (q >= s.from) d = s.d; }); return d; }
-  function line(it, row){
-    var on = row.querySelector('[data-k=on]').checked, q;
-    if (it.dims){
-      var w = num(row.querySelector('[data-k=w]').value), hh = num(row.querySelector('[data-k=h]').value), n = Math.max(1, Math.round(num(row.querySelector('[data-k=n]').value)) || 1);
-      q = w/100 * hh/100 * n;
-    } else q = num(row.querySelector('[data-k=q]').value);
-    var mult = 1, addW = 0, dOpt = 0, names = [];
-    (it.opts||[]).forEach(function(o){ var c = row.querySelector('[data-o="'+o.id+'"]'); if (c && c.checked){ mult *= (o.mult||1); addW += (o.addW||0); dOpt += (o.d||0); names.push(o.name); } });
-    var f = 1 + D.dClient[S.client] + D.dUrg[S.urg] + ladder(it.ladder, q) + dOpt;
-    f = Math.min(f, it.capF || D.capF);
-    // нижняя граница цены (решение компании, напр. изголовья от 15 000 ₽/м²) — база, к ней применяются те же надбавки
-    var lo = (it.p0[0]*mult + addW) * f, hi = (it.p0[1]*mult + addW) * f;
-    if (it.floor){ var ff = it.floor * mult * (1 + (f - 1) * (it.fs || 1)); lo = Math.max(lo, ff); hi = Math.max(hi, ff); }
-    lo = r100(lo); hi = r100(hi);
-    return { on:on, q:q, lo:lo, hi:hi, opts:names };
-  }
-  function fmtQ(q){ return (Math.round(q*100)/100).toLocaleString('ru-RU'); }
-  var LAST = null;
-  function calc(){
-    S.client = (root.querySelector('input[name=vp-client]:checked')||{}).value || 'object';
-    S.urg = (root.querySelector('input[name=vp-urg]:checked')||{}).value || 'standard';
-    var tot = [0,0], lines = [], cnt = 0;
-    D.items.forEach(function(it){
-      var row = root.querySelector('.vp-row[data-id="'+it.id+'"]'), L = line(it, row);
-      row.classList.toggle('is-on', L.on);
-      row.querySelector('[data-k=unit]').textContent = rng(L.lo, L.hi) + ' / ' + it.unit;
-      var s = row.querySelector('[data-k=sum]');
-      if (L.on && L.q > 0){
-        var a = L.lo*L.q, b = L.hi*L.q; tot[0] += a; tot[1] += b; cnt++;
-        s.textContent = rng(r100(a), r100(b));
-        lines.push(it.name + (it.dims ? ' — ' + row.querySelector('[data-k=w]').value + '×' + row.querySelector('[data-k=h]').value + ' см × ' + row.querySelector('[data-k=n]').value + ' шт = ' + fmtQ(L.q) + ' ' + it.unit : ' — ' + fmtQ(L.q) + ' ' + it.unit) +
-          (L.opts.length ? ' · ' + L.opts.join(', ') : '') + ' · ' + rng(L.lo, L.hi) + ' за ' + it.unit + ' · итого ' + rng(r100(a), r100(b)));
-      } else s.textContent = L.on ? 'укажите количество' : '';
-    });
-    var svc = [];
-    D.services.forEach(function(sv){ var c = root.querySelector('[data-s="'+sv.id+'"]'); if (c && c.checked) svc.push(sv.name + (sv.price ? ' — от ' + rub(sv.price) + (sv.unit ? '/' + sv.unit : '') : ' — бесплатно')); });
-    var T = document.getElementById('vp-total');
-    T.textContent = cnt ? rng(Math.round(tot[0]/1000)*1000, Math.round(tot[1]/1000)*1000) : 'выберите позиции';
-    document.getElementById('vp-total-n').textContent = cnt ? ('позиций: ' + cnt + (svc.length ? '; услуги — по тарифам, отдельно' : '') + '; с НДС') : '';
-    var exp = { budget: document.getElementById('vp-budget').value, when: document.getElementById('vp-when').value, what: document.getElementById('vp-what').value.trim() };
-    LAST = { lines:lines, svc:svc, tot:tot, cnt:cnt, exp:exp };
-    mini();
-    if (!used && (cnt || exp.budget || exp.when || exp.what)){ used = true; goal('w1_price_calc_used'); }
-  }
-  function mini(){
-    var f = document.getElementById('leadForm'); if (!f) return;
-    var m = document.getElementById('vpMini');
-    if (!m){
-      m = document.createElement('div'); m.id = 'vpMini'; m.className = 'vp-mini';
-      var btn = f.querySelector('button[type=submit],input[type=submit]');
-      if (btn && btn.parentNode) btn.parentNode.insertBefore(m, btn); else f.appendChild(m);
-    }
-    var e = LAST && LAST.exp, has = LAST && (LAST.cnt || LAST.svc.length || e.budget || e.when || e.what);
-    m.innerHTML = has ? ('<span>Предварительный расчёт добавлен в заявку</span><b>' + (LAST.cnt ? esc(document.getElementById('vp-total').textContent) + ' · позиций: ' + LAST.cnt : 'ожидания по бюджету и срокам') + '</b><a href="#vpcalc">изменить</a>')
-                     : '<span>Предварительный расчёт</span><b>не заполнен</b><a href="#vpcalc">посчитать</a>';
-  }
-  window.vpCalcText = function(){
-    if (!LAST) return '';
-    var e = LAST.exp, out = [];
-    if (LAST.cnt || LAST.svc.length){
-      out.push('', '--- Предварительный расчёт с сайта (ориентир с НДС, не оферта) ---');
-      out.push('Тип клиента: ' + D.clients.filter(function(c){ return c.id===S.client; })[0].name + '; срок: ' + D.urgency.filter(function(c){ return c.id===S.urg; })[0].name);
-      LAST.lines.forEach(function(l, i){ out.push((i+1) + ') ' + l); });
-      if (LAST.svc.length) out.push('Услуги: ' + LAST.svc.join('; '));
-      if (LAST.cnt) out.push('ИТОГО ориентир: ' + rng(Math.round(LAST.tot[0]/1000)*1000, Math.round(LAST.tot[1]/1000)*1000));
-    }
-    if (e.budget || e.when || e.what){
-      out.push('', '--- Ожидания заказчика ---');
-      if (e.budget) out.push('Бюджет: ' + e.budget);
-      if (e.when) out.push('Срок (месяц): ' + e.when.split('-').reverse().join('.'));
-      if (e.what) out.push('Содержание: ' + e.what);
-    }
-    return out.length ? out.join('\n') : '';
-  };
-  root.addEventListener('input', calc); root.addEventListener('change', calc);
-  root.querySelectorAll('.vp-row').forEach(function(r){
-    r.querySelectorAll('input:not([data-k=on])').forEach(function(i){ i.addEventListener('input', function(){ var c = r.querySelector('[data-k=on]'); if (!c.checked && i.type !== 'checkbox'){ c.checked = true; calc(); } }); });
-  });
-  document.getElementById('vp-go').addEventListener('click', function(){ calc(); goal('w1_price_calc_to_form'); });
-  calc(); used = false;
 })();
 </script>
 <style id="vp-lb-css">.lb{position:fixed;inset:0;z-index:1000;background:rgba(10,10,12,.92);display:none;align-items:center;justify-content:center}
@@ -900,7 +733,6 @@ var gm=document.getElementById('galMain');if(gm)gm.addEventListener('click',func
  if(!B.length){open([gm.getAttribute('src')],0);return;}var i=Math.max(0,B.findIndex(function(b){return b.classList.contains('on')}));open(B.map(function(b){return b.getAttribute('data-src')}),i);});
 })();</script>
 <script>document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('[data-product]');if(!a)return;var f=document.getElementById('f-product');if(!f)return;var v=a.getAttribute('data-product');if(f.tagName==='SELECT'&&![].some.call(f.options,function(o){return o.text===v;})){var o=document.createElement('option');o.text=v;f.add(o);}f.value=v;});</script>
-<script>(function(){var f=document.getElementById('leadForm'),done=false;if(!f)return;f.addEventListener('change',function(e){if(done||!e.target.closest||!e.target.closest('.brief'))return;done=true;try{if(window.ym&&window.__ymLoaded)ym(window.YM_ID,'reachGoal','w1_brief_answer',{q:e.target.name});}catch(x){}});})();</script>
 <script>
 (function(){
   document.querySelectorAll('.thumbs button').forEach(function(b){ b.addEventListener('click', function(){
@@ -908,5 +740,37 @@ var gm=document.getElementById('galMain');if(gm)gm.addEventListener('click',func
     document.querySelectorAll('.thumbs button').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); }); });
 })();
 </script>
+<script id="pf-js">(function(){
+var f=document.getElementById('leadForm'); if(!f) return;
+function $(id){return document.getElementById(id);} function v(el){return el?String(el.value||'').trim():'';}
+var MAX=10*1024*1024, ALLOW=/\.(pdf|docx?|jpe?g|png|dwg|dxf)$/i; window.vpFiles=[];
+var fi=$('pf-files'), ft=$('pf-files-t'), ft0=ft?ft.textContent:'';
+if(fi) fi.addEventListener('change',function(){ window.vpFiles=[]; var L=[].slice.call(fi.files||[]).slice(0,5), bad=[];
+  var tot=0; L.forEach(function(x){ if(!ALLOW.test(x.name)||x.size>MAX||tot+x.size>MAX){bad.push(x.name);return;} tot+=x.size; var r=new FileReader(); r.onload=function(){ window.vpFiles.push({name:x.name,type:x.type,data:String(r.result).split(',')[1]}); }; r.readAsDataURL(x); });
+  ft.textContent = L.length ? L.map(function(x){return x.name;}).join(', ') + (bad.length?' — не подойдут: '+bad.join(', ')+' (PDF, DOC, JPG, PNG, всего до 10 МБ)':'') : ft0; });
+document.addEventListener('click',function(ev){ var a=ev.target.closest&&ev.target.closest('[data-product]'); if(!a) return; var p=String(a.getAttribute('data-product')||'').toLowerCase(), w=p.split(/[\s(]/)[0];
+  [].forEach.call(f.querySelectorAll('input[name=pf-item]'),function(c){ var x=c.value.toLowerCase(); if(x===p||(w.length>3&&x.indexOf(w)===0)||(x.indexOf('(')>0&&x.slice(x.indexOf('(')+1).indexOf(w)===0)) c.checked=true; }); });
+function mark(el){ var c=el&&el.closest('.field'); if(c) c.classList.add('invalid'); }
+function msg(t){ var st=$('formStatus'); if(st){ st.textContent=t; st.className='status bad'; } }
+document.addEventListener('submit',function(ev){ if(ev.target!==f) return;
+  var miss=null, req=f.querySelectorAll('[data-req="1"]');
+  [].forEach.call(f.querySelectorAll('select[data-req],input[data-req]:not([type=radio])'),function(el){ if(!v(el)){ mark(el); miss=miss||el; } });
+  var items=[].slice.call(f.querySelectorAll('input[name=pf-item]:checked')).map(function(x){return x.value;});
+  if(!items.length){ mark($('pf-items-f').querySelector('input')); miss=miss||$('pf-items-f').querySelector('input'); }
+  var chip=f.querySelector('input[name=pf-chip]:checked'), creq=f.querySelector('input[name=pf-chip][data-req]');
+  if(creq && !chip){ mark(creq); miss=miss||creq; }
+  var em=v($('f-email')), ph=v($('f-phone'));
+  if(!v($('f-name'))){ mark($('f-name')); miss=miss||$('f-name'); }
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ mark($('f-email')); miss=miss||$('f-email'); }
+  if(ph.replace(/\D/g,'').length<10){ mark($('f-phone')); miss=miss||$('f-phone'); }
+  if(miss){ ev.preventDefault(); ev.stopImmediatePropagation(); msg('Заполните поля, отмеченные *: без них не сможем подготовить КП.'); try{miss.focus();}catch(x){} return; }
+  $('f-contact').value = em + '; тел. ' + ph;
+  $('f-product').value = items.join(', ');
+  var L=[]; [].forEach.call(f.querySelectorAll('[id^=pf-][data-label]'),function(el){ if(v(el)) L.push(el.getAttribute('data-label')+': '+v(el)); });
+  if(chip) L.push('Ткань: '+chip.value);
+  if(window.vpFiles.length) L.push('Файлы: '+window.vpFiles.map(function(x){return x.name;}).join(', ')+(location.hostname.indexOf('velvet-pro.ru')<0?' (приложите к письму)':''));
+  window.pfLines=function(){ return L; };
+}, true);
+})();</script>
 </body>
 </html>
