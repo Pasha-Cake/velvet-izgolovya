@@ -1,0 +1,18 @@
+User-agent: *
+Allow: /
+
+# поисковые и AI-боты допущены (GEO/AEO)
+User-agent: Yandex
+Allow: /
+User-agent: Googlebot
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://stellazhi.velvet-pro.ru/sitemap.xml
