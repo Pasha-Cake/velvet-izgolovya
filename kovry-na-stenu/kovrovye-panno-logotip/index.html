@@ -342,7 +342,27 @@ footer .bottom{margin-top:28px; padding-top:18px; border-top:1px solid #4a4a4a; 
 .ex{margin:0 0 16px; padding-left:18px}
 .others{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
 @media (max-width:900px){.prod{grid-template-columns:1fr}}
-.tldr{margin:12px 0 16px;padding:12px 16px;border:1px solid var(--g200,#e6e6e6);background:var(--g100,#f5f5f5);border-radius:12px;font-size:15px;line-height:1.5}.tldr b{font-weight:600}.tldr small{display:block;margin-top:4px;color:var(--g700,#555);font-size:12px}</style>
+.tldr{margin:12px 0 16px;padding:12px 16px;border:1px solid var(--g200,#e6e6e6);background:var(--g100,#f5f5f5);border-radius:12px;font-size:15px;line-height:1.5}.tldr b{font-weight:600}.tldr small{display:block;margin-top:4px;color:var(--g700,#555);font-size:12px}
+.pf-sec{margin:4px 0 2px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent, #c0392b)}
+.pf-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.pf-grid2{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+@media (max-width:700px){.pf-grid,.pf-grid2{grid-template-columns:1fr}}
+.pf-checks{display:grid; grid-template-columns:repeat(2,1fr); gap:6px 16px; margin-top:6px}
+@media (max-width:560px){.pf-checks{grid-template-columns:1fr}}
+.pf-checks label{display:flex !important; justify-content:flex-start; gap:10px; align-items:flex-start; font-size:15px; font-weight:400; text-align:left; cursor:pointer; margin:0}
+.pf-checks input{width:18px !important; height:18px !important; min-height:0 !important; flex:0 0 18px; padding:0 !important; margin:2px 0 0 !important; border-radius:4px; accent-color:var(--ink, #1b1b1b)}
+.pf-checks span{flex:1}
+.pf-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+.pf-chips label{position:relative; cursor:pointer}
+.pf-chips input{position:absolute; opacity:0; pointer-events:none}
+.pf-chips span{display:inline-block; padding:7px 14px; border:1px solid var(--g300, #d0d0d0); border-radius:999px; background:#fff; font-size:14px}
+.pf-chips input:checked + span{background:var(--ink, #1b1b1b); color:#fff; border-color:var(--ink, #1b1b1b)}
+.pf-chips input:focus-visible + span{outline:2px solid var(--ink, #1b1b1b); outline-offset:2px}
+.pf-files{display:flex; align-items:center; gap:10px; padding:12px 14px; border:1px dashed var(--g300, #cfcfcf); border-radius:12px; cursor:pointer; font-size:14px; color:var(--g700, #555)}
+.pf-files input{display:none}
+.field .req{color:var(--accent, #c0392b)}
+.field.invalid .pf-checks, .field.invalid .pf-chips{outline:1px solid #d33; outline-offset:4px; border-radius:8px}
+</style>
 <style id="vp-css">
 .vp{background:var(--g100,#F0F3F4); border-radius:var(--r-card,24px); padding:clamp(16px,2.6vw,32px); display:grid; gap:18px}
 section.grey .vp{background:var(--white,#fff)}
@@ -427,12 +447,12 @@ section.grey .vp-row{background:var(--g100,#F0F3F4)}
  <div class="prod">
   <div>
    <div class="gal-main"><img id="galMain" src="../../img/ai-kw-kovrovye-panno-logotip-640.jpg" srcset="../../img/ai-kw-kovrovye-panno-logotip-640.jpg 640w, ../../img/ai-kw-kovrovye-panno-logotip.jpg 1200w" sizes="(max-width: 700px) 100vw, 50vw" width="1200" height="896" alt="Ковровое панно с логотипом на заказ — визуализация" fetchpriority="high"><span class="viz">Визуализация</span></div>
-   <div class="thumbs"><button type="button" class="on" data-src="../../img/ai-kw-kovrovye-panno-logotip.jpg" aria-label="Фото 1"><img src="../../img/ai-kw-kovrovye-panno-logotip-640.jpg" srcset="../../img/ai-kw-kovrovye-panno-logotip-640.jpg 640w, ../../img/ai-kw-kovrovye-panno-logotip.jpg 1200w" sizes="(max-width: 700px) 100vw, 50vw" alt="Ковровое панно с логотипом на заказ — фото 2" width="1200" height="896" loading="lazy"></button><button type="button" data-src="../../img/ai-kw-kovrovye-panno-logotip-2.jpg" aria-label="Фото 2"><img src="../../img/ai-kw-kovrovye-panno-logotip-2-640.jpg" srcset="../../img/ai-kw-kovrovye-panno-logotip-2-640.jpg 640w, ../../img/ai-kw-kovrovye-panno-logotip-2.jpg 1200w" sizes="(max-width: 700px) 100vw, 50vw" alt="Ковровое панно с логотипом на заказ — фото 3" width="1200" height="896" loading="lazy"></button><button type="button" data-src="../../img/ai-kw-kovrovye-panno-logotip-3.jpg" aria-label="Фото 3"><img src="../../img/ai-kw-kovrovye-panno-logotip-3-640.jpg" srcset="../../img/ai-kw-kovrovye-panno-logotip-3-640.jpg 640w, ../../img/ai-kw-kovrovye-panno-logotip-3.jpg 1200w" sizes="(max-width: 700px) 100vw, 50vw" alt="Ковровое панно с логотипом на заказ — фото 4" width="1200" height="896" loading="lazy"></button></div>
+   <div class="thumbs"><button type="button" class="on" data-src="../../img/ai-kw-kovrovye-panno-logotip.jpg" aria-label="Фото 1"><img src="../../img/ai-kw-kovrovye-panno-logotip-640.jpg" srcset="../../img/ai-kw-kovrovye-panno-logotip-640.jpg 640w, ../../img/ai-kw-kovrovye-panno-logotip.jpg 1200w" sizes="(max-width: 700px) 100vw, 50vw" alt="Ковровое панно с логотипом на заказ — фото 1" width="1200" height="896" loading="lazy"></button><button type="button" data-src="../../img/ai-kw-kovrovye-panno-logotip-2.jpg" aria-label="Фото 2"><img src="../../img/ai-kw-kovrovye-panno-logotip-2-640.jpg" srcset="../../img/ai-kw-kovrovye-panno-logotip-2-640.jpg 640w, ../../img/ai-kw-kovrovye-panno-logotip-2.jpg 1200w" sizes="(max-width: 700px) 100vw, 50vw" alt="Ковровое панно с логотипом на заказ — фото 2" width="1200" height="896" loading="lazy"></button><button type="button" data-src="../../img/ai-kw-kovrovye-panno-logotip-3.jpg" aria-label="Фото 3"><img src="../../img/ai-kw-kovrovye-panno-logotip-3-640.jpg" srcset="../../img/ai-kw-kovrovye-panno-logotip-3-640.jpg 640w, ../../img/ai-kw-kovrovye-panno-logotip-3.jpg 1200w" sizes="(max-width: 700px) 100vw, 50vw" alt="Ковровое панно с логотипом на заказ — фото 3" width="1200" height="896" loading="lazy"></button></div>
   </div>
   <div class="pinfo">
    <h1>Ковровое панно с логотипом на заказ</h1>
    <p class="lede">Панно с логотипом бренда для лобби, ресепшн, фотозон. Согласуем эскиз и материалы, фиксируем цену в КП.</p>
- <p class="tldr"><b>Ковровое панно с логотипом на заказ</b> — от 6 200 ₽/шт, диапазон 6 200–28 200 ₽/шт. Изделие — панно с логотипом для лобби, ресепшн, фотозон; цвета — по брендбуку. Срок — в КП после согласования эскиза.<small>Цены проверены 03.11.2026 · ориентир с НДС, точная цена — в КП</small></p>
+ <p class="tldr" data-nodate><b>Ковровое панно с логотипом на заказ</b> — от 6 200 ₽/шт, диапазон 6 200–28 200 ₽/шт. Изделие — панно с логотипом для лобби, ресепшн, фотозон; цвета — по брендбуку. Срок — в КП после согласования эскиза.</p>
    <table class="specs"><tr><th>Изделие</th><td>панно с логотипом для лобби, ресепшн, фотозон</td></tr><tr><th>Цвета</th><td>по брендбуку</td></tr><tr><th>Макет</th><td>отрисуем по вашему логотипу</td></tr><tr><th>Размер</th><td>под стену</td></tr><tr><th>Срок</th><td>срок — в КП после согласования эскиза</td></tr></table>
    <p class="pfrom">от 6 200 ₽/шт</p>
    <p class="pnote">Диапазон 6 200–28 200 ₽/шт, с НДС. Точную цену фиксируем в КП после выбора материала и размеров.</p>
@@ -450,13 +470,6 @@ section.grey .vp-row{background:var(--g100,#F0F3F4)}
  <details><summary>Есть ли монтаж и какой срок?</summary><p>Монтаж на стену считаем в КП по вашему объекту. Срок — в КП после согласования эскиза.</p></details>
  <details><summary>Работаете с отелями, ресторанами и подрядчиками?</summary><p>Да: КП для сметы, договор, безналичный расчёт и ЭДО. Частным заказчикам — в виде исключения, на условиях компании.</p></details>
 </section>
-
-
-
-
-
-
-
 
 
 
@@ -513,26 +526,15 @@ section.grey .vp-row{background:var(--g100,#F0F3F4)}
  </div>
 
  <form id="leadForm" data-type="object" novalidate>
- <fieldset>
- <legend>Кто вы</legend>
- <div class="types">
- <label><input type="radio" name="type" value="object" checked><span>Отель / объект</span></label>
- <label><input type="radio" name="type" value="designer"><span>Дизайнер / архитектор</span></label>
- <label><input type="radio" name="type" value="contractor"><span>Подрядчик / комплектатор</span></label>
- <label class="retail"><input type="radio" name="type" value="retail"><span>Частное лицо</span></label>
- </div>
- </fieldset>
- <p class="tnote retail-note">Частным заказчикам работаем в виде исключения, на условиях компании — условия сообщим по заявке.</p>
-
- <div class="row">
- <div class="field"><label for="f-name">Имя</label><input id="f-name" name="name" type="text" autocomplete="name" class="ym-disable-keys" required></div>
- <div class="field"><label for="f-contact">Телефон, e-mail или мессенджер</label><input id="f-contact" name="contact" type="text" autocomplete="tel" class="ym-disable-keys" required></div>
- </div>
- <div class="field"><label for="f-product">Изделие</label><select id="f-product" name="product"><option value="">— выберите или опишите в комментарии</option><option>Настенные ковры и гобелены на заказ по эскизу</option><option selected>Ковровые панно с логотипом для лобби и ресепшн</option><option>Ковёр-арт и тафтинговые ковры на стену</option><option>Акустические стеновые панели с ковровой отделкой</option><option>Модульные стеновые панели с ковровой обивкой</option></select></div>
- <div class="field"><label for="f-qty">Размеры и количество</label><input id="f-qty" name="qty" type="text" placeholder="например, 2 шт., 180×90 см"></div>
- <div class="field"><label for="f-msg">Комментарий (необязательно)</label><textarea id="f-msg" name="message" rows="3" maxlength="1000" class="ym-disable-keys" placeholder="город, срок, ссылка на проект или фото"></textarea></div>
- <div hidden><input type="checkbox" id="f-com"><input type="checkbox" id="f-pack"><input type="checkbox" id="f-samples"><div id="addrField" hidden><input id="f-addr"></div></div>
-
+ <div hidden><input type="radio" name="type" value="object" checked><input type="radio" name="type" value="designer"><input type="radio" name="type" value="contractor"><input type="radio" name="type" value="retail"><input type="checkbox" id="f-com"><input type="checkbox" id="f-pack"><input type="checkbox" id="f-samples"><div id="addrField" hidden><input id="f-addr"></div><input id="f-contact" name="contact"><input id="f-product" name="product"><input id="f-qty" name="qty"></div>
+ <p class="pf-sec">О проекте</p>
+ <div class="pf-grid"><div class="field"><label for="pf-objtype">Тип объекта <span class="req">*</span></label><select id="pf-objtype" data-label="Тип объекта" data-req="1"><option value="">Выберите…</option><option>Ресторан / кафе</option><option>Отель</option><option>Офис / шоурум</option><option>Магазин</option><option>Частный интерьер</option><option>Другое</option></select></div><div class="field"><label for="pf-size">Размеры, мм</label><input id="pf-size" type="text" data-label="Размеры, мм" placeholder="например, 1200×600"></div><div class="field"><label for="pf-qty">Количество или площадь</label><input id="pf-qty" type="text" data-label="Количество или площадь" placeholder="например, 4 шт или 20 м²"></div></div>
+ <div class="field" id="pf-items-f"><label>Что нужно изготовить <span style="font-weight:400;color:var(--g700,#666)">(можно несколько)</span> <span class="req">*</span></label><div class="pf-checks"><label><input type="checkbox" name="pf-item" value="Настенные ковры и гобелены на заказ по эскизу"><span>Настенные ковры и гобелены на заказ по эскизу</span></label><label><input type="checkbox" name="pf-item" value="Ковровые панно с логотипом для лобби и ресепшн"><span>Ковровые панно с логотипом для лобби и ресепшн</span></label><label><input type="checkbox" name="pf-item" value="Ковёр-арт и тафтинговые ковры на стену"><span>Ковёр-арт и тафтинговые ковры на стену</span></label><label><input type="checkbox" name="pf-item" value="Акустические стеновые панели с ковровой отделкой"><span>Акустические стеновые панели с ковровой отделкой</span></label><label><input type="checkbox" name="pf-item" value="Модульные стеновые панели с ковровой обивкой"><span>Модульные стеновые панели с ковровой обивкой</span></label></div></div>
+ <div class="field" id="pf-chips-f"><label>Ворс</label><div class="pf-chips" role="radiogroup"><label><input type="radio" name="pf-chip" value="Ровный"><span>Ровный</span></label><label><input type="radio" name="pf-chip" value="Рельефный"><span>Рельефный</span></label><label><input type="radio" name="pf-chip" value="3D-стрижка"><span>3D-стрижка</span></label><label><input type="radio" name="pf-chip" value="Нужна консультация"><span>Нужна консультация</span></label></div></div>
+ <p class="pf-sec">Контакты</p>
+ <div class="pf-grid2"><div class="field"><label for="f-name">Ваше имя <span class="req">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" class="ym-disable-keys" required placeholder="Иван Петров"></div><div class="field"><label for="f-company">Организация</label><input id="f-company" name="company" type="text" autocomplete="organization" class="ym-disable-keys" placeholder="Компания или объект"></div><div class="field"><label for="f-email">Email <span class="req">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" class="ym-disable-keys" required placeholder="email@example.com"></div><div class="field"><label for="f-phone">Телефон <span class="req">*</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" class="ym-disable-keys" required placeholder="+7 (999) 123-45-67"></div></div>
+ <div class="field"><label for="f-msg">Комментарий</label><textarea id="f-msg" name="message" rows="3" maxlength="1000" class="ym-disable-keys" placeholder="Дополнительная информация о проекте"></textarea></div>
+ <label class="pf-files" for="pf-files">📎 <span id="pf-files-t">Прикрепить чертежи, фото, ТЗ — PDF, DOC, JPG, PNG, до 10 МБ</span><input type="file" id="pf-files" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.dwg,.dxf"></label>
  <div class="hp" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
  <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content">
  <input type="hidden" name="lead_source" value="landing-kovry-na-stenu-kovrovye-panno-logotip"><input type="hidden" name="page_url"><input type="hidden" name="request_type" value="object"><input type="hidden" name="lead_flags">
@@ -560,7 +562,7 @@ section.grey .vp-row{background:var(--g100,#F0F3F4)}
  </div>
  <div class="bottom">
  <span>© Вельвет-ПРО · <a href="https://velvet-pro.ru/" target="_blank" rel="noopener">velvet-pro.ru</a></span>
- <span><a href="https://velvet-pro.ru/politica.pdf" target="_blank" rel="noopener">Политика конфиденциальности</a> · Изображения — 3D-визуализации</span>
+ <span><a href="https://velvet-pro.ru/politica.pdf" target="_blank" rel="noopener">Политика конфиденциальности</a> · Изображения — визуализации</span>
  </div>
  </div>
 </footer>
@@ -579,7 +581,7 @@ section.grey .vp-row{background:var(--g100,#F0F3F4)}
 <script>
 (function(){
   var YM_ID = window.YM_ID;
-  var PAGE = 'myagkie-paneli';
+  var PAGE = 'kovry-na-stenu';
   var MAILTO = 'info@velvet-pro.ru';  // отправка письмом из почтового клиента посетителя: сайт данные не принимает и не хранит (POL-01)
   function goal(n, p){ p = p || {}; p.page = PAGE; try{ if (window.ym && window.__ymLoaded) ym(YM_ID, 'reachGoal', n, p); }catch(e){} }
   var form = document.getElementById('leadForm');
@@ -675,6 +677,7 @@ section.grey .vp-row{background:var(--g100,#F0F3F4)}
       if (val('f-studio')) L.push('Студия / проект: ' + val('f-studio'));
       if (val('f-qty')) L.push('Изделия, размеры и количество: ' + val('f-qty'));
     }
+    if (window.pfLines) L = L.concat(window.pfLines());
     if (val('f-msg')) L.push('Комментарий: ' + val('f-msg'));
     var u = [];
     ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(function(k){ u.push(k + '=' + (hidden(k) || '-')); });
@@ -885,5 +888,37 @@ var gm=document.getElementById('galMain');if(gm)gm.addEventListener('click',func
     document.querySelectorAll('.thumbs button').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); }); });
 })();
 </script>
+<script id="pf-js">(function(){
+var f=document.getElementById('leadForm'); if(!f) return;
+function $(id){return document.getElementById(id);} function v(el){return el?String(el.value||'').trim():'';}
+var MAX=10*1024*1024, ALLOW=/\.(pdf|docx?|jpe?g|png|dwg|dxf)$/i; window.vpFiles=[];
+var fi=$('pf-files'), ft=$('pf-files-t'), ft0=ft?ft.textContent:'';
+if(fi) fi.addEventListener('change',function(){ window.vpFiles=[]; var L=[].slice.call(fi.files||[]).slice(0,5), bad=[];
+  var tot=0; L.forEach(function(x){ if(!ALLOW.test(x.name)||x.size>MAX||tot+x.size>MAX){bad.push(x.name);return;} tot+=x.size; var r=new FileReader(); r.onload=function(){ window.vpFiles.push({name:x.name,type:x.type,data:String(r.result).split(',')[1]}); }; r.readAsDataURL(x); });
+  ft.textContent = L.length ? L.map(function(x){return x.name;}).join(', ') + (bad.length?' — не подойдут: '+bad.join(', ')+' (PDF, DOC, JPG, PNG, всего до 10 МБ)':'') : ft0; });
+document.addEventListener('click',function(ev){ var a=ev.target.closest&&ev.target.closest('[data-product]'); if(!a) return; var p=String(a.getAttribute('data-product')||'').toLowerCase(), w=p.split(/[\s(]/)[0];
+  [].forEach.call(f.querySelectorAll('input[name=pf-item]'),function(c){ var x=c.value.toLowerCase(); if(x===p||(w.length>3&&x.indexOf(w)===0)||(x.indexOf('(')>0&&x.slice(x.indexOf('(')+1).indexOf(w)===0)) c.checked=true; }); });
+function mark(el){ var c=el&&el.closest('.field'); if(c) c.classList.add('invalid'); }
+function msg(t){ var st=$('formStatus'); if(st){ st.textContent=t; st.className='status bad'; } }
+document.addEventListener('submit',function(ev){ if(ev.target!==f) return;
+  var miss=null, req=f.querySelectorAll('[data-req="1"]');
+  [].forEach.call(f.querySelectorAll('select[data-req],input[data-req]:not([type=radio])'),function(el){ if(!v(el)){ mark(el); miss=miss||el; } });
+  var items=[].slice.call(f.querySelectorAll('input[name=pf-item]:checked')).map(function(x){return x.value;});
+  if(!items.length){ mark($('pf-items-f').querySelector('input')); miss=miss||$('pf-items-f').querySelector('input'); }
+  var chip=f.querySelector('input[name=pf-chip]:checked'), creq=f.querySelector('input[name=pf-chip][data-req]');
+  if(creq && !chip){ mark(creq); miss=miss||creq; }
+  var em=v($('f-email')), ph=v($('f-phone'));
+  if(!v($('f-name'))){ mark($('f-name')); miss=miss||$('f-name'); }
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ mark($('f-email')); miss=miss||$('f-email'); }
+  if(ph.replace(/\D/g,'').length<10){ mark($('f-phone')); miss=miss||$('f-phone'); }
+  if(miss){ ev.preventDefault(); ev.stopImmediatePropagation(); msg('Заполните поля, отмеченные *: без них не сможем подготовить КП.'); try{miss.focus();}catch(x){} return; }
+  $('f-contact').value = em + '; тел. ' + ph;
+  $('f-product').value = items.join(', ');
+  var L=[]; [].forEach.call(f.querySelectorAll('[id^=pf-][data-label]'),function(el){ if(v(el)) L.push(el.getAttribute('data-label')+': '+v(el)); });
+  if(chip) L.push('Ворс: '+chip.value);
+  if(window.vpFiles.length) L.push('Файлы: '+window.vpFiles.map(function(x){return x.name;}).join(', ')+(location.hostname.indexOf('velvet-pro.ru')<0?' (приложите к письму)':''));
+  window.pfLines=function(){ return L; };
+}, true);
+})();</script>
 </body>
 </html>
